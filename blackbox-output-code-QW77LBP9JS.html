@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas 10 Desain Komunikasi Visual</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ecf0f1;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        h1, h2 {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        input, select, button {
+            padding: 10px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #e74c3c;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #c0392b;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ecf0f1;
+            text-align: left;
+        }
+        th {
+            background: #34495e;
+        }
+        .biodata {
+            margin-top: 30px;
+            text-align: left;
+        }
+        .biodata h3 {
+            color: #f39c12;
+        }
+        .hidden {
+            display: none;
+        }
+        .login-form, .user-page, .admin-page {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Halaman Login -->
+        <div id="login-page" class="login-form">
+            <h1>Login Kelas 10 Desain Komunikasi Visual</h1>
+            <input type="text" id="username" placeholder="Masukkan Username/Nama" required>
+            <input type="password" id="password" placeholder="Password (hanya untuk Admin)" style="display: none;">
+            <button onclick="login()">Login</button>
+            <p id="note">Catatan/Peringatan: Guru bisa login dengan memasukkan username "Guru".</p>
+        </div>
+
+        <!-- Halaman User -->
+        <div id="user-page" class="hidden user-page">
+            <h2>Selamat Datang, <span id="user-name"></span></h2>
+            <h3>Data Absen dan Iuran Semua Murid</h3>
+            <table id="user-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Tanggal</th>
+                        <th>Status Absen</th>
+                        <th>Status Iuran</th>
+                    </tr>
+                </thead>
+                <tbody id="user-data">
+                    <!-- Data akan diisi oleh JS -->
+                </tbody>
+            </table>
+            <div class="biodata">
+                <h3>Struktur Organisasi Kelas 10 Desain Komunikasi Visual</h3>
+                <ul>
+                    <li>Labib (Ketua/Admin) - Lahir: 20 Januari 2010</li>
+                    <li>Ulum (Wakil Ketua) - Lahir: 23 April 2010</li>
+                    <li>Azizah (Sekretaris) - Lahir: 22 November 2010</li>
+                    <li>Enjel (Bendahara) - Lahir: 22 September 2010</li>
+                    <li>Reva (Anggota) - Lahir: 26 Oktober 2010</li>
+                    <li>Naura (Anggota) - Lahir: 14 Juni 2010</li>
+                </ul>
+            </div>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <!-- Halaman Admin -->
+        <div id="admin-page" class="hidden admin-page">
+            <h2>Halaman Admin - Labib</h2>
+            <h3>Input Data Absen</h3>
+            <select id="absen-user">
+                <option value="">Pilih User</option>
+                <option value="Labib">Labib</option>
+                <option value="Ulum">Ulum</option>
+                <option value="Azizah">Azizah</option>
+                <option value="Enjel">Enjel</option>
+                <option value="Naura">Naura</option>
+                <option value="Reva">Reva</option>
+            </select>
+            <input type="date" id="absen-date">
+            <select id="absen-status">
+                <option value="Masuk">Masuk</option>
+                <option value="Izin">Izin</option>
+                <option value="Sakit">Sakit</option>
+                <option value="Alpha">Alpha</option>
+                <option value="Lain">Ketik Hal Lain</option>
+            </select>
+            <input type="text" id="absen-lain" placeholder="Ketik alasan lain" style="display: none;">
+            <button onclick="inputAbsen()">Input Absen</button>
+
+            <h3>Input Data Iuran (Sabtu/Selasa)</h3>
+            <select id="iuran-user">
+                <option value="">Pilih User</option>
+                <option value="Labib">Labib</option>
+                <option value="Ulum">Ulum</option>
+                <option value="Azizah">Azizah</option>
+                <option value="Enjel">Enjel</option>
+                <option value="Naura">Naura</option>
+                <option value="Reva">Reva</option>
+            </select>
+            <input type="date" id="iuran-date">
+            <select id="iuran-status">
+                <option value="Belum Bayar">Belum Bayar</option>
+                <option value="Sudah Bayar">Sudah Bayar</option>
+                <option value="Tulis Jumlah">Tulis Jumlah</option>
+            </select>
+            <input type="text" id="iuran-jumlah" placeholder="Jumlah Uang" style="display: none;">
+            <button onclick="inputIuran()">Input Iuran</button>
+
+            <h3>Data Absen dan Iuran</h3>
+            <table id="admin-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Tanggal</th>
+                        <th>Status Absen</th>
+                        <th>Status Iuran</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-data">
+                    <!-- Data akan diisi oleh JS -->
+                </tbody>
+            </table>
+
+            <h3>Rekap Bulan</h3>
+            <select id="rekap-bulan">
+                <option value="01">Januari</option>
+                <option value="02">Februari</option>
+                <option value="03">Maret</option>
+                <option value="04">April</option>
+                <option value="05">Mei</option>
+                <option value="06">Juni</option>
+                <option value="07">Juli</option>
+                <option value="08">Agustus</option>
+                <option value="09">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">Desember</option>
+            </select>
+            <button onclick="cetakRekap()">Cetak Rekapan</button>
+
+            <h3>Log Login</h3>
+            <table id="log-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Tanggal</th>
+                        <th>Jam</th>
+                    </tr>
+                </thead>
+                <tbody id="log-data">
+                    <!-- Data akan diisi oleh JS -->
+                </tbody>
+            </table>
+
+            <div class="biodata">
+                <h3>Struktur Organisasi Kelas 10 Desain Komunikasi Visual</h3>
+                <ul>
+                    <li>Labib (Ketua/Admin) - Lahir: 20 Januari 2010</li>
+                    <li>Ulum (Wakil Ketua) - Lahir: 23 April 2010</li>
+                    <li>Azizah (Sekretaris) - Lahir: 22 November 2010</li>
+                    <li>Enjel (Bendahara) - Lahir: 22 September 2010</li>
+                    <li>Reva (Anggota) - Lahir: 26 Oktober 2010</li>
+                    <li>Naura (Anggota) - Lahir: 14 Juni 2010</li>
+                </ul>
+            </div>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let absenData = JSON.parse(localStorage.getItem('absenData')) || [];
+        let iuranData = JSON.parse(localStorage.getItem('iuranData')) || [];
+        let logData = JSON.parse(localStorage.getItem('logData')) || [];
+
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const validUsers = ['Labib', 'Ulum', 'Azizah', 'Enjel', 'Naura', 'Reva', 'Guru'];
+
+            if (!validUsers.includes(username)) {
+                alert('Username tidak valid!');
+                return;
+            }
+
+            if (username === 'Labib') {
+                if (password !== 'admin123') { // Password sederhana untuk demo
+                    alert('Password salah!');
+                    return;
+                }
+                currentUser = 'admin';
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('admin-page').classList.remove('hidden');
+                logLogin(username);
+                loadAdminData();
+            } else {
+                currentUser = username;
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('user-page').classList.remove('hidden');
+                document.getElementById('user-name').textContent = username;
+                logLogin(username);
+                loadUserData();
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('login-page').classList.remove('hidden');
+            document.getElementById('user-page').classList.add('hidden');
+            document.getElementById('admin-page').classList.add('hidden');
+        }
+
+        function logLogin(user) {
+            const now = new Date();
+            logData.push({
+                user: user,
+                date: now.toLocaleDateString(),
+                time: now.toLocaleTimeString()
+            });
+            localStorage.setItem('logData', JSON.stringify(logData));
+            loadLogData();
+        }
+
+        function inputAbsen() {
+            const user = document.getElementById('absen-user').value;
+            const date = document.getElementById('absen-date').value;
+            const status = document.getElementById('absen-status').value;
+            let detail = status;
+            if (status === 'Lain') {
+                detail = document.getElementById('absen-lain').value;
+            }
+            absenData.push({ user, date, status: detail });
+            localStorage.setItem('absenData', JSON.stringify(absenData));
+            loadAdminData();
+        }
+
+        function inputIuran() {
+            const user = document.getElementById('iuran-user').value;
+            const date = document.getElementById('iuran-date').value;
+            const status = document.getElementById('iuran-status').value;
+            let detail = status;
+            if (status === 'Tulis Jumlah') {
+                detail = document.getElementById('iuran-jumlah').value;
+            }
+            iuranData.push({ user, date, status: detail });
+            localStorage.setItem('iuranData', JSON.stringify(iuranData));
+            loadAdminData();
+        }
+
+        function loadUserData() {
+            const tbody = document.getElementById('user-data');
+            tbody.innerHTML = '';
+            const allUsers = ['Labib', 'Ulum', 'Azizah', 'Enjel', 'Naura', 'Reva'];
+            allUsers.forEach(user => {
+                absenData.filter(item => item.user === user).forEach(item => {
+                    const iuran = iuranData.find(i => i.user === user && i.date === item.date);
+                    tbody.innerHTML += `<tr><td>${user}</td><td>${item.date}</td><td>${item.status}</td><td>${iuran ? iuran.status : 'Belum Ada'}</td></tr>`;
+                });
+            });
+        }
+
+        function loadAdminData() {
+            const tbody = document.getElementById('admin-data');
+            tbody.innerHTML = '';
+            const allUsers = ['Labib', 'Ulum', 'Azizah', 'Enjel', 'Naura', 'Reva'];
+            allUsers.forEach(user => {
+                absenData.filter(item => item.user === user).forEach(item => {
+                    const iuran = iuranData.find(i => i.user === user && i.date === item.date);
+                    tbody.innerHTML += `<tr><td>${user}</td><td>${item.date}</td><td>${item.status}</td><td>${iuran ? iuran.status : 'Belum Ada'}</td></tr>`;
+                });
+            });
+        }
+
+        function loadLogData() {
+            const tbody = document.getElementById('log-data');
+            tbody.innerHTML = '';
+            logData.forEach(item => {
+                tbody.innerHTML += `<tr><td>${item.user}</td><td>${item.date}</td><td>${item.time}</td></tr>`;
+            });
+        }
+
+        function cetakRekap() {
+            const bulan = document.getElementById('rekap-bulan').value;
+            const filteredAbsen = absenData.filter(item => item.date.split('-')[1] === bulan);
+            const filteredIuran = iuranData.filter(item => item.date.split('-')[1] === bulan);
+            let rekap = 'Rekapan Bulan ' + bulan + '\n\nAbsen:\n';
+            filteredAbsen.forEach(item => rekap += `${item.user}: ${item.date} - ${item.status}\n`);
+            rekap += '\nIuran:\n';
+            filteredIuran.forEach(item => rekap += `${item.user}: ${item.date} - ${item.status}\n`);
+            alert(rekap); // Simulasi cetak, bisa diganti dengan window.print()
+        }
+
+        // Toggle password field for admin
+        document.getElementById('username').addEventListener('input', function() {
+            if (this.value === 'Labib') {
+                document.getElementById('password').style.display = 'block';
+            } else {
+                document.getElementById('password').style.display = 'none';
+            }
+        });
+
+        // Toggle lain field
+        document.getElementById('absen-status').addEventListener('change', function() {
+            document.getElementById('absen-lain').style.display = this.value === 'Lain' ? 'block' : 'none';
+        });
+        document.getElementById('iuran-status').addEventListener('change', function() {
+            document.getElementById('iuran-jumlah').style.display = this.value === 'Tulis Jumlah' ? 'block' : 'none';
+        });
+
+        // Load initial data
+        loadLogData();
+    </script>
+</body>
+</html>
